@@ -33,7 +33,8 @@ def appel_llm(invite: str) -> str:
     resultat = ollama.chat(
         model=MODELE,
         messages=[{"role": "system", "content": CONSIGNE}, {"role": "user", "content": invite}],
-        options={"temperature": 0.1, "num_predict": 250},
+        options={"temperature": 0.1, "num_predict": 120},
+        keep_alive="30m",
     )
     return resultat["message"]["content"]
 
