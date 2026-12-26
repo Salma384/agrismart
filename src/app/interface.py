@@ -1,5 +1,8 @@
 import io
+import os
+import tempfile
 import time
+from pathlib import Path
 
 import streamlit as st
 
@@ -175,7 +178,16 @@ if question:
         st.write(question)
     with st.chat_message("assistant", avatar="assets/logo.svg"), st.spinner("Analyse en cours..."):
         debut = time.time()
-        reponse = repondre(question, image, etat.memoire)
+        chemin = None
+        if image:  # copie temporaire pour le modèle, supprimée aussitôt (C12)
+            with tempfile.NamedTemporaryFile(delete=False, suffix=Path(image).suffix) as f:
+                f.write(photo.getvalue())
+            chemin = f.name
+        try:
+            reponse = repondre(question, chemin, etat.memoire)
+        finally:
+            if chemin:
+                os.remove(chemin)
         reponse += f"\n\n*Réponse en {time.time() - debut:.0f} s*"
         st.write(reponse)
     etat.messages += [{"role": "user", "texte": question},
