@@ -7,3 +7,6 @@ data/processed/
 /models/
 *.pt
 *.pth
+data/agrismart.db
+
+.streamlit/secrets.toml
