@@ -19,6 +19,8 @@ CONSIGNE = (
 )
 DOSE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:ml|cl|l|g|kg)\b(?:\s*/\s*\w+)?", re.IGNORECASE)
 
+DEMANDE_DOSE = re.compile(r"\b(dose|doses|dosage|quantité)\b", re.IGNORECASE)
+
 
 class Etat(TypedDict, total=False):
     question: str
@@ -103,10 +105,16 @@ def creer_graphe(generer):
     def rediger(etat: Etat) -> dict:
         passages = etat["passages"]
         textes = "\n".join(p["texte"] for p in passages)
+        sans_dose = DEMANDE_DOSE.search(etat["question"]) and not DOSE.search(textes)
         try:
+            if sans_dose:  # pas de dose dans le corpus : le LLM n'est pas consulté
+                raise LookupError
             historique = "\n".join(etat["memoire"].get("historique", []))  # F14
             texte = generer(f"HISTORIQUE :\n{historique}\n\nPASSAGES :\n{textes}"
                             f"\n\nQUESTION : {etat['question']}")
+        except LookupError:
+            texte = ("Information non trouvée : je n'ai pas de dose fiable dans mes "
+                     f"documents. {CONSEILLER}")
         except Exception:
             texte = "Modèle indisponible. Voici les passages trouvés : " + textes
         connues = {d.lower() for d in DOSE.findall(textes)}
