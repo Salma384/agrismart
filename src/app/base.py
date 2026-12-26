@@ -82,3 +82,7 @@ def prenom(email):
     executer("CREATE TABLE IF NOT EXISTS profils(email TEXT PRIMARY KEY, prenom TEXT, nom TEXT)")
     lignes = executer("SELECT prenom FROM profils WHERE email=?", (email,))[0]
     return lignes[0][0] if lignes else email
+
+
+def renommer(nom, ident, titre):
+    executer("UPDATE conv SET titre=? WHERE id=? AND nom=?", (titre, ident, nom))
