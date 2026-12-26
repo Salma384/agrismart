@@ -2,6 +2,7 @@
 
 import os
 import re
+from datetime import date
 from typing import TypedDict
 
 import ollama
@@ -48,13 +49,21 @@ def noter_appel(etat: Etat, nom: str) -> None:
 
 def analyser(etat: Etat) -> dict:
     noter_appel(etat, "extraction")
-    return {"infos": tools.extraction(etat["question"]), "notes": []}
+    try:
+        infos = tools.extraction(etat["question"])
+    except Exception:  # F12 : la réponse continue
+        infos = {"culture": None, "symptomes": [], "duree": None, "urgence": "faible"}
+    return {"infos": infos, "notes": []}
 
 
 def diagnostiquer(etat: Etat) -> dict:
     noter_appel(etat, "diagnostic")
-    resultat = tools.diagnostic_image(etat["image"])
     memoire = etat["memoire"]
+    try:
+        resultat = tools.diagnostic_image(etat["image"])
+    except Exception:
+        memoire.pop("diagnostic", None)
+        return {"reponse": f"Le diagnostic de l'image est indisponible. {CONSEILLER}"}
     if resultat["doute"]:  # F4
         memoire.pop("diagnostic", None)
         memoire["doutes"] = memoire.get("doutes", 0) + 1
@@ -73,7 +82,10 @@ def chercher(etat: Etat) -> dict:
     diagnostic = etat["memoire"].get("diagnostic")
     if diagnostic:  # F14
         question += " " + diagnostic["top3"][0]["maladie"]
-    resultat = tools.recherche_rag(question)
+    try:
+        resultat = tools.recherche_rag(question)
+    except Exception:
+        return {"reponse": f"La recherche dans les documents est indisponible. {CONSEILLER}"}
     if not resultat["trouve"]:  # F8
         return {"reponse": f"Information non trouvée. {CONSEILLER}"}
     return {"passages": resultat["passages"]}
@@ -96,8 +108,11 @@ def completer(etat: Etat) -> dict:
         notes.append("Météo indisponible : aucune prévision n'est prise en compte.")
     noter_appel(etat, "calendrier")
     maladie = diagnostic["top3"][0]["maladie"]
-    c = tools.calendrier(maladie, "2026-12-26")
-    notes.append(f"Prochain contrôle : {c['dates_controle'][0]} (source : {c['source']}).")
+    try:
+        c = tools.calendrier(maladie, date.today().isoformat())
+        notes.append(f"Prochain contrôle : {c['dates_controle'][0]} (source : {c['source']}).")
+    except Exception:
+        notes.append("Calendrier indisponible : aucune date de contrôle proposée.")
     return {"notes": notes}
 
 
