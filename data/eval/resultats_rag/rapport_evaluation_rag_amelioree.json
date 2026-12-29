@@ -1,0 +1,87 @@
+{
+  "jeu_test": "C:\\Users\\MSI\\Desktop\\agrismart\\agrismart\\data\\eval\\questions_test_rag.jsonl",
+  "nb_questions": 40,
+  "empreinte_index": {
+    "modele": "intfloat/multilingual-e5-small",
+    "nombre_vecteurs": 4505,
+    "empreinte_chunks_sha256": "603b84d1dd6e6d4dae51672335951a03b2ffad7989fd50f297a311a0949f9e46",
+    "empreinte_index_sha256": "cbbd98d46dcec1e08db1e6b95753f81e8018e4bb626e7debc7a75aa20e72cb55"
+  },
+  "objectif_recall_5": 0.8,
+  "objectif_atteint_hybride_brut": false,
+  "objectif_atteint_hybride_f8": false,
+  "resultats": {
+    "semantique": {
+      "retrieval_brut": {
+        "nb_questions": 40,
+        "precision_1": 0.275,
+        "precision_5": 0.09,
+        "recall_5": 0.425,
+        "hit_5": 0.45,
+        "mrr": 0.3321,
+        "temps_moyen_s": 0.0141,
+        "temps_median_s": 0.0138,
+        "temps_p95_s": 0.0154
+      },
+      "pipeline_avec_f8": {
+        "nb_questions": 40,
+        "precision_1": 0.25,
+        "precision_5": 0.08,
+        "recall_5": 0.375,
+        "hit_5": 0.4,
+        "mrr": 0.3008,
+        "temps_moyen_s": 0.0141,
+        "temps_median_s": 0.0138,
+        "temps_p95_s": 0.0154
+      }
+    },
+    "lexical": {
+      "retrieval_brut": {
+        "nb_questions": 40,
+        "precision_1": 0.2,
+        "precision_5": 0.095,
+        "recall_5": 0.4625,
+        "hit_5": 0.475,
+        "mrr": 0.2896,
+        "temps_moyen_s": 0.0071,
+        "temps_median_s": 0.007,
+        "temps_p95_s": 0.0085
+      },
+      "pipeline_avec_f8": {
+        "nb_questions": 40,
+        "precision_1": 0.2,
+        "precision_5": 0.095,
+        "recall_5": 0.4625,
+        "hit_5": 0.475,
+        "mrr": 0.2896,
+        "temps_moyen_s": 0.0071,
+        "temps_median_s": 0.007,
+        "temps_p95_s": 0.0085
+      }
+    },
+    "hybride": {
+      "retrieval_brut": {
+        "nb_questions": 40,
+        "precision_1": 0.25,
+        "precision_5": 0.11,
+        "recall_5": 0.5125,
+        "hit_5": 0.525,
+        "mrr": 0.3529,
+        "temps_moyen_s": 0.0408,
+        "temps_median_s": 0.0403,
+        "temps_p95_s": 0.046
+      },
+      "pipeline_avec_f8": {
+        "nb_questions": 40,
+        "precision_1": 0.25,
+        "precision_5": 0.11,
+        "recall_5": 0.5125,
+        "hit_5": 0.525,
+        "mrr": 0.3529,
+        "temps_moyen_s": 0.0408,
+        "temps_median_s": 0.0403,
+        "temps_p95_s": 0.046
+      }
+    }
+  }
+}

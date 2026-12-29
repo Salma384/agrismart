@@ -1,0 +1,4 @@
+strategie,reponses_reussies,erreurs,temps_moyen_s,longueur_moyenne_chars,taux_citations,doses_chiffrees_detectees
+zero_shot,30,0,1.066,380.5,0.0333,2
+few_shot,30,0,0.903,311.2,0.0,3
+structuree,30,0,1.294,503.2,0.0333,1
