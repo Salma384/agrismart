@@ -1,0 +1,7 @@
+methode,evaluation,nb_questions,precision_1,precision_5,recall_5,hit_5,mrr,temps_moyen_s,temps_median_s,temps_p95_s
+semantique,retrieval_brut,40,0.275,0.085,0.4,0.425,0.325,0.0165,0.0135,0.0175
+semantique,pipeline_avec_f8,40,0.25,0.075,0.35,0.375,0.2938,0.0165,0.0135,0.0175
+lexical,retrieval_brut,40,0.2,0.085,0.3875,0.4,0.2708,0.0066,0.0066,0.0084
+lexical,pipeline_avec_f8,40,0.2,0.085,0.3875,0.4,0.2708,0.0066,0.0066,0.0084
+hybride,retrieval_brut,40,0.325,0.1,0.475,0.475,0.3717,0.0218,0.0217,0.0266
+hybride,pipeline_avec_f8,40,0.325,0.1,0.475,0.475,0.3717,0.0218,0.0217,0.0266
