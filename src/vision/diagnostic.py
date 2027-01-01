@@ -55,6 +55,30 @@ def charger(dossier):
     return modele.eval(), sauvegarde["classes"]
 
 
+FEUILLE = ["a photo of a plant leaf", "a close-up of a diseased leaf"]
+AUTRE = ["a photo of an animal", "a photo of a person", "a photo of a vehicle",
+         "a photo of an object", "a photo of a room", "a photo of food",
+         "a photo of a landscape", "a screenshot of a computer screen"]
+CLIP = "openai/clip-vit-base-patch32"
+
+
+@lru_cache(maxsize=1)
+def charger_clip():
+    from transformers import CLIPModel, CLIPProcessor
+
+    return CLIPModel.from_pretrained(CLIP).eval(), CLIPProcessor.from_pretrained(CLIP)
+
+
+def score_feuille(image):
+    """Probabilité (CLIP, sans entraînement) que la photo montre une feuille."""
+    modele, preparer = charger_clip()
+    entrees = preparer(text=FEUILLE + AUTRE, images=image,
+                       return_tensors="pt", padding=True)
+    with torch.no_grad():
+        probas = modele(**entrees).logits_per_image.softmax(1)[0]
+    return float(probas[:len(FEUILLE)].sum())
+
+
 def carte_gradcam(modele, entree, classe, image):
     """Superpose à l'image les zones qui ont le plus compté pour la classe."""
     garde = {}
@@ -87,31 +111,46 @@ def diagnostiquer(chemin, dossier="models", sortie_gradcam=None):
     scores, indices = probas.topk(3)
     top3 = [{"maladie": NOMS[classes[i].split("___")[1]], "score": float(s)}
             for s, i in zip(scores.tolist(), indices.tolist())]
-    doute = (top3[0]["score"] < seuils["confiance"]
-             or nettete(image) < seuils["nettete"])
+    raisons = []
+    if score_feuille(image) < 0.5:
+        raisons.append("pas une feuille")
+    if nettete(image) < seuils["nettete"]:
+        raisons.append("floue")
+    if top3[0]["score"] < seuils["confiance"]:
+        raisons.append("peu confiant")
+    doute = bool(raisons)
     gradcam = None
     if not doute:
         image.thumbnail((800, 800))
         gradcam = str(sortie_gradcam or Path(chemin).with_suffix(".gradcam.png"))
         carte_gradcam(modele, entree, indices[0].item(), image).save(gradcam)
-    return {"top3": top3, "doute": doute, "gradcam": gradcam}
+    return {"top3": top3, "doute": doute, "gradcam": gradcam,
+            "raison": ", ".join(raisons)}
 
 
 def calibrer(source, splits, dossier):
-    """Seuils choisis sur la validation : environ 1 % des images sous chacun."""
+    """Seuils choisis sur la validation, jamais sur le test ni les 20 images.
+
+    Confiance : 1 % des images en dessous. Netteté : valeur qui sépare au mieux
+    les images de validation de leurs copies floutées artificiellement.
+    """
     modele, _ = charger(str(dossier))
     with open(splits, encoding="utf-8") as f:
         chemins = [Path(source) / l["chemin"]
                    for l in csv.DictReader(f) if l["jeu"] == "val"]
-    confiances, nettetes = [], []
+    confiances, nettes, floues = [], [], []
     with torch.no_grad():
         for chemin in chemins:
             image = ouvrir(chemin)
             entree = transformation(False)(image).unsqueeze(0)
             confiances.append(modele(entree).softmax(1).max().item())
-            nettetes.append(nettete(image))
+            nettes.append(nettete(image))
+            floues.append(nettete(image.filter(ImageFilter.GaussianBlur(2))))
+    nettes, floues = np.array(nettes), np.array(floues)
+    candidats = np.quantile(np.concatenate([nettes, floues]), np.linspace(0, 1, 501))
+    seuil_flou = max(candidats, key=lambda t: (nettes >= t).mean() + (floues < t).mean())
     seuils = {"confiance": float(np.quantile(confiances, 0.01)),
-              "nettete": float(np.quantile(nettetes, 0.01))}
+              "nettete": float(seuil_flou)}
     (Path(dossier) / "seuils.json").write_text(json.dumps(seuils, indent=2))
     print("Seuils :", seuils)
 
@@ -139,7 +178,7 @@ def main():
             signalees += resultat["doute"]
             meilleur = resultat["top3"][0]
             print(f"{chemin.name:40} doute={resultat['doute']!s:6} "
-                  f"{meilleur['maladie']} {meilleur['score']:.2f}")
+                  f"{meilleur['maladie']} {meilleur['score']:.2f} {resultat['raison']}")
         print(f"\nImages signalées : {signalees}/{len(images)}")
 
 
