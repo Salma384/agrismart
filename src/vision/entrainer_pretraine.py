@@ -17,7 +17,10 @@ from torch.utils.data import DataLoader
 from torchvision import models
 from torchvision import transforms as T
 
-from entrainer_cnn import GRAINE, Feuilles, predire
+try:  # importé par l’application
+    from src.vision.entrainer_cnn import GRAINE, Feuilles, predire
+except ImportError:  # lancé comme script
+    from entrainer_cnn import GRAINE, Feuilles, predire
 
 TAILLE = 224
 MOYENNE, ECART = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]

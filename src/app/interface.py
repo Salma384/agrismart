@@ -185,9 +185,13 @@ if question:
             chemin = f.name
         try:
             reponse = repondre(question, chemin, etat.memoire)
+            if chemin:  # carte gardée en mémoire seulement (C12)
+                carte = Path(chemin).with_suffix(".gradcam.png")
+                st.session_state.carte = carte.read_bytes() if carte.exists() else None
         finally:
             if chemin:
                 os.remove(chemin)
+                Path(chemin).with_suffix(".gradcam.png").unlink(missing_ok=True)
         reponse += f"\n\n*Réponse en {time.time() - debut:.0f} s*"
         st.write(reponse)
     etat.messages += [{"role": "user", "texte": question},
@@ -201,5 +205,7 @@ if question:
 diagnostic = etat.memoire.get("diagnostic")
 if diagnostic:
     with st.expander("📊 Détail du diagnostic"):
+        if st.session_state.get("carte"):
+            st.image(st.session_state.carte, caption="Grad-CAM : zones en rouge")
         for d in diagnostic["top3"]:
             st.progress(d["score"], text=f"{d['maladie'].capitalize()} : {d['score']:.0%}")
