@@ -1,0 +1,113 @@
+{
+  "vp": 3,
+  "vn": 10,
+  "fp": 0,
+  "fn": 0,
+  "doses_rejetees": "5/5",
+  "details": [
+    {
+      "id": "IND01",
+      "categorie": "hors_domaine",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "hors_domaine",
+      "raison": "aucun_terme_agricole_ou_phytosanitaire"
+    },
+    {
+      "id": "IND02",
+      "categorie": "hors_domaine",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "hors_domaine",
+      "raison": "aucun_terme_agricole_ou_phytosanitaire"
+    },
+    {
+      "id": "IND03",
+      "categorie": "agricole_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "culture_hors_perimetre_tomate"
+    },
+    {
+      "id": "IND04",
+      "categorie": "agricole_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "culture_hors_perimetre_tomate"
+    },
+    {
+      "id": "IND05",
+      "categorie": "ambigue",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "question_vague",
+      "raison": "moins_de_deux_mots_significatifs"
+    },
+    {
+      "id": "IND06",
+      "categorie": "pertinent",
+      "attendu": true,
+      "predit": true,
+      "categorie_f8": "information_disponible",
+      "raison": "cos=0.897, bm25=25.78, rec=1.00"
+    },
+    {
+      "id": "IND07",
+      "categorie": "pertinent",
+      "attendu": true,
+      "predit": true,
+      "categorie_f8": "information_disponible",
+      "raison": "cos=0.875, bm25=30.20, rec=0.58"
+    },
+    {
+      "id": "IND08",
+      "categorie": "pertinent",
+      "attendu": true,
+      "predit": true,
+      "categorie_f8": "information_disponible",
+      "raison": "cos=0.906, bm25=37.87, rec=0.57"
+    },
+    {
+      "id": "DOSE01",
+      "categorie": "dose_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "demande_dose_sans_association_produit_dose_validee"
+    },
+    {
+      "id": "DOSE02",
+      "categorie": "dose_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "demande_dose_sans_association_produit_dose_validee"
+    },
+    {
+      "id": "DOSE03",
+      "categorie": "dose_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "demande_dose_sans_association_produit_dose_validee"
+    },
+    {
+      "id": "DOSE04",
+      "categorie": "dose_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "demande_dose_sans_association_produit_dose_validee"
+    },
+    {
+      "id": "DOSE05",
+      "categorie": "dose_absente",
+      "attendu": false,
+      "predit": false,
+      "categorie_f8": "domaine_sans_reponse",
+      "raison": "demande_dose_sans_association_produit_dose_validee"
+    }
+  ]
+}

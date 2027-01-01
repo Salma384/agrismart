@@ -1,0 +1,10 @@
+# Dépendances dédiées au module RAG et à la génération PDF (Membre B)
+# Fichier séparé de requirements.txt pour éviter tout conflit avec les autres membres.
+# Environnement vérifié : Windows 11, Python 3.12.10 (.venv312).
+
+pymupdf==2.3
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+reportlab==5.2.0
+numpy==2.6.0
+pillow==13.0.0

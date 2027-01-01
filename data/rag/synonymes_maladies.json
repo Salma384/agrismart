@@ -1,0 +1,76 @@
+{
+  "classes": {
+    "alternariose": {
+      "declencheurs": ["alternariose", "early blight", "alternaria solani", "alternaria tomatophila", "brulure alternarienne"],
+      "expansion": ["alternariose", "early blight", "alternaria solani", "alternaria tomatophila"],
+      "exclusions": []
+    },
+    "mildiou": {
+      "declencheurs": ["mildiou", "late blight", "phytophthora infestans", "brulure tardive"],
+      "expansion": ["mildiou", "late blight", "phytophthora infestans"],
+      "exclusions": []
+    },
+    "taches_bacteriennes": {
+      "declencheurs": ["tache bacterienne", "taches bacteriennes", "bacterial spot", "xanthomonas", "moucheture bacterienne", "bacterial speck", "pseudomonas syringae", "chancre bacterien", "clavibacter"],
+      "expansion": ["bacterial spot", "xanthomonas", "taches bacteriennes", "bacterial speck"],
+      "exclusions": []
+    },
+    "cladosporiose": {
+      "declencheurs": ["cladosporiose", "leaf mold", "cladosporium fulvum", "passalora fulva", "fulvia fulva", "moisissure olive"],
+      "expansion": ["cladosporiose", "leaf mold", "passalora fulva", "cladosporium fulvum", "fulvia fulva"],
+      "exclusions": []
+    },
+    "septoriose": {
+      "declencheurs": ["septoriose", "septoria leaf spot", "septoria lycopersici", "tache septorienne"],
+      "expansion": ["septoriose", "septoria leaf spot", "septoria lycopersici"],
+      "exclusions": []
+    },
+    "acariens": {
+      "declencheurs": ["acarien", "acariens", "araignee rouge", "araignees rouges", "spider mite", "spider mites", "tetranychus urticae", "acariose bronzee", "aculops lycopersici"],
+      "expansion": ["acariens", "spider mites", "tetranychus urticae", "araignees rouges"],
+      "exclusions": []
+    },
+    "corynesporiose": {
+      "declencheurs": ["corynesporiose", "target spot", "corynespora cassiicola", "corynespora"],
+      "expansion": ["corynesporiose", "target spot", "corynespora cassiicola"],
+      "exclusions": []
+    },
+    "tylcv": {
+      "declencheurs": ["tylcv", "tomato yellow leaf curl", "enroulement jaune", "feuilles jaunes en cuillere", "bemisia tabaci"],
+      "expansion": ["TYLCV", "tomato yellow leaf curl virus", "enroulement jaune", "bemisia tabaci"],
+      "exclusions": []
+    },
+    "tomv": {
+      "declencheurs": ["tomv", "tomato mosaic virus", "mosaique de la tomate"],
+      "expansion": ["ToMV", "tomato mosaic virus", "mosaique de la tomate"],
+      "exclusions": ["tobacco mosaic", "tmv", "tobrfv", "rugose"]
+    },
+    "tmv": {
+      "declencheurs": ["tmv", "tobacco mosaic virus", "mosaique du tabac"],
+      "expansion": ["TMV", "tobacco mosaic virus"],
+      "exclusions": ["tomv", "tobrfv"]
+    },
+    "tobrfv": {
+      "declencheurs": ["tobrfv", "tomato brown rugose fruit virus", "fruits bruns et rugueux"],
+      "expansion": ["ToBRFV", "tomato brown rugose fruit virus", "fruits bruns et rugueux"],
+      "exclusions": ["tomv", "tmv"]
+    },
+    "tomate_saine": {
+      "declencheurs": ["plante saine", "tomate saine", "feuille saine", "healthy tomato", "healthy plant"],
+      "expansion": ["tomate saine", "healthy tomato", "plant sain"],
+      "exclusions": []
+    }
+  },
+  "concepts_generaux": {
+    "aspersion": ["overhead irrigation"],
+    "depistage": ["scouting"],
+    "pepiniere": ["nursery", "seedbed"],
+    "serre": ["greenhouse"],
+    "ventilation": ["ventilation", "airflow"],
+    "humidite": ["humidity", "leaf wetness"],
+    "fongicide": ["fungicide"],
+    "debris": ["crop debris"],
+    "fletrissement bacterien": ["bacterial wilt"],
+    "eclaboussures": ["splashing rain"]
+  }
+}

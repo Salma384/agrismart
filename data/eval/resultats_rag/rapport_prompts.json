@@ -1,0 +1,40 @@
+{
+  "modele_ollama": "qwen2.5:1.5b",
+  "ollama_disponible": true,
+  "ollama_erreur": null,
+  "parametres_generation": {
+    "temperature": 0.1,
+    "num_predict": 180,
+    "num_ctx": 4096,
+    "seed": 42
+  },
+  "nb_questions": 30,
+  "total_generations_attendues": 90,
+  "synthese_par_strategie": {
+    "zero_shot": {
+      "reponses_reussies": 30,
+      "erreurs": 0,
+      "temps_moyen_s": 1.066,
+      "longueur_moyenne_chars": 380.5,
+      "taux_citations": 0.0333,
+      "doses_chiffrees_detectees": 2
+    },
+    "few_shot": {
+      "reponses_reussies": 30,
+      "erreurs": 0,
+      "temps_moyen_s": 0.903,
+      "longueur_moyenne_chars": 311.2,
+      "taux_citations": 0.0,
+      "doses_chiffrees_detectees": 3
+    },
+    "structuree": {
+      "reponses_reussies": 30,
+      "erreurs": 0,
+      "temps_moyen_s": 1.294,
+      "longueur_moyenne_chars": 503.2,
+      "taux_citations": 0.0333,
+      "doses_chiffrees_detectees": 1
+    }
+  },
+  "nb_erreurs": 0
+}
