@@ -2,16 +2,10 @@
 
 
 def diagnostic_image(chemin_image: str) -> dict:
-    """Membre A. Retourne les 3 classes les plus probables et la carte Grad-CAM."""
-    return {
-        "top3": [
-            {"maladie": "mildiou", "score": 0.82},
-            {"maladie": "alternariose", "score": 0.11},
-            {"maladie": "septoriose", "score": 0.04},
-        ],
-        "doute": False,
-        "gradcam": None,
-    }
+    """Membre A. Top 3, signalement de doute et carte Grad-CAM (modèle réel)."""
+    from src.vision.diagnostic import diagnostiquer  # torch chargé au besoin
+
+    return diagnostiquer(chemin_image)
 
 
 def recherche_rag(question: str) -> dict:
